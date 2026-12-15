@@ -1,0 +1,51 @@
+{
+  "name": "hawkes-terminal",
+  "version": "1.0.0",
+  "description": "Hawkes Terminal — стратегия волатильности Хоукса для BTC и ETH на данных Bybit: сигналы, доходность, z-score цены и волатильности",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64",
+    "parity": "python3 tools/parity.py"
+  },
+  "author": "mihaildobr2011-a11y",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "lightweight-charts": "^5.4.0"
+  },
+  "private": true,
+  "build": {
+    "appId": "ru.pelmen.hawkesterminal",
+    "productName": "Hawkes Terminal",
+    "copyright": "mihaildobr2011-a11y",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "Hawkes-Terminal-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Hawkes-Terminal-Portable-${version}.${ext}"
+    }
+  }
+}
